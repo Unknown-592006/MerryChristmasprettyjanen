@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pretty Janen</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:linear-gradient(#ffe6f0,#fff5f8);min-height:100vh;text-align:center;padding:20px;color:#7a2e4a}
+.top-btn{position:fixed;top:18px;right:18px;background:#ff6fa5;color:white;border:none;padding:12px 22px;border-radius:30px;font-size:16px;cursor:pointer;box-shadow:0 5px 15px rgba(255,111,165,.4);z-index:10}
+h1{margin-top:50px;font-size:34px}
+p.sub{margin:8px 0 20px}
+.bouquet{width:min(420px,90vw);border-radius:25px;box-shadow:0 15px 35px rgba(0,0,0,.18)}
+.envelope{margin:35px auto;width:min(340px,88vw);height:210px;background:#ffb6cd;border-radius:16px;position:relative;cursor:pointer;box-shadow:0 12px 25px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-size:22px}
+.envelope:before{content:"";position:absolute;top:0;left:0;right:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:110px solid #ff8fb5;border-radius:16px}
+.envelope span{position:relative;z-index:2;background:white;padding:8px 18px;border-radius:20px}
+.letter{display:none;max-width:620px;margin:25px auto;background:white;padding:30px 24px;border-radius:20px;line-height:1.8;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.12);animation:fade .6s}
+.photos{display:none;max-width:800px;margin:30px auto}
+.photos img{width:31%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;margin:1%}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+.heart{position:fixed;bottom:-20px;animation:up 6s linear infinite;opacity:.7}
+@keyframes up{to{transform:translateY(-110vh)}}
+</style>
+</head>
+<body>
+<button class="top-btn" onclick="showPhotos()">Click me</button>
+
+<h1>For Pretty Janen 🌷</h1>
+<p class="sub">I made this for you</p>
+
+<img class="bouquet" src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=900&q=80" alt="Pink Tulips Bouquet">
+
+<div class="envelope" onclick="openLetter()"><span>💌 Open me</span></div>
+
+<div class="letter" id="letter">
+<p>Merry Christmas, Pretty Janen. I know it's only been a week since we started talking, but it honestly feels longer in a good way. I really enjoy our talks and how we can share everything and just be happy, even about the smallest things.</p><br>
+<p>Thank you for making my days lighter and for always making me smile without even trying. I didn't expect that talking to someone new would feel this comfortable and fun.</p><br>
+<p>I hope you have a warm and happy Christmas with your family, eat a lot, and rest well. And I hope this is not the last Christmas we'll greet each other. Take care always, Janen.</p><br>
+<p><b>from ur sweet Manliligaw Johnrey 🫰🏻🫰🏻🥰🫶🏻🫶🏻</b></p>
+</div>
+
+<div class="photos" id="photos">
+<h2>Hi, it's me Johnrey 🫶🏻</h2><br>
+<img src="photo1.jpg"><img src="photo2.jpg"><img src="photo3.jpg">
+</div>
+
+<script>
+function openLetter(){document.getElementById('letter').style.display='block';document.getElementById('letter').scrollIntoView({behavior:'smooth'})}
+function showPhotos(){let p=document.getElementById('photos');p.style.display='block';p.scrollIntoView({behavior:'smooth'})}
+for(let i=0;i<18;i++){let h=document.createElement('div');h.className='heart';h.innerHTML='💗';h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*6+'s';document.body.appendChild(h)}
+</script>
+</body>
+</html>
